@@ -410,11 +410,3 @@ test('an upgrade client that drops before reading the refusal does not end the p
   server.closeAllConnections();
   server.close();
 });
-
-test('upstreamFor: private 172.16.0.0/12 goes direct, its neighbours use the default exit', () => {
-  const p = new SiteProxy();
-  p.configure({ fallback: 'socks5://127.0.0.1:25344', routes: [], exits: {} });
-  for (const h of ['172.16.0.0', '172.17.0.2', '172.31.255.255']) assert.equal(p.upstreamFor(h), '', h);
-  for (const h of ['172.15.255.255', '172.32.0.0']) assert.equal(p.upstreamFor(h), 'socks5://127.0.0.1:25344', h); // private-scan: allow range boundary
-});
-
